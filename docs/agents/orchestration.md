@@ -11,7 +11,7 @@ This page is design and setup notes only. The repo has no code for it yet; see
 ## The short answer
 
 1. **Keep Claude Code on your Claude subscription** for planning and review. Don't point it at the
-   router: that replaces your login (see [Claude Code](claude-code.md#the-router-replaces-your-subscription-login)).
+   router: that replaces your login (see [Claude Code](claude-code.md#the-router-token-replaces-your-subscription-login)).
 2. **Send the work to a cheap model through a delegate.** Either an MCP tool inside Claude Code
    that calls a router lane, or a second agent ([opencode](opencode.md), [Goose](goose.md),
    [Pi](pi.md), [aider](aider.md)) running on the router in its own terminal.
@@ -24,10 +24,10 @@ Checked 2026-11-20.
 
 | Pattern | How | Keeps the Claude subscription? | Setup | Notes |
 |---|---|---|---|---|
-| **A. Delegate MCP** in Claude Code | An MCP server gives Claude a tool that sends a task to another model and returns the answer | **Yes**: Claude Code still logs in as you; only the tool calls go elsewhere | Medium | [Houtini LM](https://github.com/houtini-ai/houtini-lm) (Apache-2.0) supports a LiteLLM router. [PAL MCP](https://github.com/BeehiveInnovations/pal-mcp-server) does more, but has had no update since 2025-12-15. [codexmcp](https://github.com/GuDaStudio/codexmcp) and [gemini-mcp-tool](https://github.com/jamubc/gemini-mcp-tool) hand tasks to Codex CLI or Gemini CLI instead |
+| **A. Delegate MCP** in Claude Code | An MCP server gives Claude a tool that sends a task to another model and returns the answer | **Yes**: Claude Code still logs in as you; only the tool calls go elsewhere | Medium | [Houtini LM](https://github.com/houtini-ai/houtini-lm) (Apache-2.0) supports a LiteLLM router. [PAL MCP](https://github.com/BeehiveInnovations/pal-mcp-server) does more, but has had no update since 2025-12-15. [codexmcp](https://github.com/GuDaStudio/codexmcp) and [gemini-mcp-tool](https://github.com/jamubc/gemini-mcp-tool) hand tasks to Codex CLI or Gemini CLI instead. Google replaced Gemini CLI with Antigravity on 2026-06-18, so check gemini-mcp-tool still works before relying on it |
 | **B. Claude Code through a gateway** | `ANTHROPIC_BASE_URL` plus per-slot models: Opus slot to a strong model, Haiku slot and subagents to cheap ones | No: needs an API key, so the strong model is billed per token | Low | Anthropic doesn't support non-Claude models behind a gateway. Fine for an all-API setup |
 | **C. Claude Code subagents** | A subagent with `model: haiku`, or your own `Explore` with `model: haiku` | Yes | Low | The worker is still Claude and uses plan quota. Cheaper per task, but the savings are smaller than A |
-| **D. A separate worker agent** | opencode, Goose or Pi on a router lane; the strong model writes the task, you paste it, it reports back | Yes | Low | Most control and the least magic. Goose and opencode can also give their own subagents a cheaper model |
+| **D. A separate worker agent** | opencode, Goose, Pi or [Freehand](freehand.md) on a router lane; the strong model writes the task, you paste it, it reports back | Yes | Low | Most control and the least magic. Goose and opencode can also give their own subagents a cheaper model. [Orca](orca.md) runs several workers at once, one per git worktree |
 | **E. aider architect / editor** | `--architect --model <strong> --editor-model <cheap>` | No (API keys) | Low | Simple and proven, but aider is slowly maintained and has no MCP |
 | **F. claude-code-router v3** | Routes Claude Code requests by task type, and per subagent via a model tag | No (API keys) | Medium | See [alternatives](alternatives.md) |
 | **G. Codex** | `review_model` and `agents.default_subagent_model` set cheaper models for review and subagents | Depends on the profile | Low | See [Codex](codex.md) |

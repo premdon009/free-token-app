@@ -76,7 +76,7 @@ What this means:
 | **No published training policy** | Z.ai, MiniMax, Alibaba (without zero data retention), Groq paid, Fireworks, Cursor, Kimi and Alibaba plans, most coding-tool plans | Treat as "trains": open-source work only |
 | **Prompts stored by default** | Together AI; OpenAI (30-day abuse logs); Alibaba (30 days without ZDR) | Turn storage off where you can; assume logs exist |
 | **Data held in another jurisdiction** | DeepSeek (PRC), Z.ai (Singapore) | Not for client code or anything regulated |
-| **Router or third-party use against the terms** | Claude, Google AI and Gemini CLI logins; Alibaba, Z.ai and Kimi plans outside their supported tools | Use them only in their own tools. Put API keys, never subscription logins, behind the router |
+| **Router or third-party use against the terms** | Claude, Google AI and Antigravity logins; Alibaba, Z.ai and Kimi plans outside their supported tools | Use them only in their own tools. Put API keys, never subscription logins, behind the router |
 | **Resold usage with a markup or fee** | OpenRouter (5.5% on credits), Kilo gateway (5%), Augment (+40%), Zed (+10% overage), OpenCode Zen (4.6% + $0.31 per top-up) | Fine if the convenience is worth it; compare against the direct API |
 
 **Real or client data never goes to a provider whose "trains on prompts" isn't `no`.** That

@@ -11,8 +11,12 @@ Every agent talks to the same router at `http://127.0.0.1:4000` and uses your
 | [aider](aider.md) | OpenAI-compatible | `configs/aider.conf.yml` | `free/coding` (weak → `free/fast`) |
 | [opencode](opencode.md) | OpenAI-compatible | `configs/opencode.json` | `free/coding` (small → `free/fast`) |
 | [Codex CLI](codex.md) | OpenAI Responses | `configs/codex.toml` | `free/coding` |
+| [Freehand](freehand.md) | OpenAI-compatible | `configs/freehand.sh` | `free/coding` |
 | [Goose](goose.md) | LiteLLM (built in) | hand-written | `free/coding` |
 | [Pi](pi.md) | OpenAI-compatible | hand-written | `free/coding` |
+
+To run several of these at once, one per git worktree, on a cloud VM, see [Orca](orca.md) and
+[cloud development](../cloud/index.md).
 
 !!! warning "Set your expectations"
     Free models are much weaker than Claude or GPT-5-class models at agentic coding. They lose

@@ -4,7 +4,7 @@
 
 Free tiers run out, and free models are weaker at agentic coding. This section covers what you can pay for instead: **subscriptions** (a flat monthly price for a vendor's own apps and coding tools), **coding-tool plans** (opencode, Cline, Command Code and others), **pay-per-token APIs** (usable from any agent, from your own apps and through the [router](../router/index.md)), and the **free quotas of coding tools** that log in with an account instead of an API key.
 
-40 entries, newest check **2026-11-20**. A row more than 45 days older than the newest check is marked ⏰ stale.
+40 entries, newest check **2026-12-10**. A row more than 45 days older than the newest check is marked ⏰ stale.
 
 !!! warning "Subscriptions are not API keys"
     Most subscriptions only work inside the vendor's own apps and CLIs. Using a subscription login through a router or a third-party tool is often against its terms. The **Router / API** column says what each plan's own terms allow.
@@ -17,7 +17,7 @@ Free tiers run out, and free models are weaker at agentic coding. This section c
 | [Claude (Pro / Max / Ultra)](subscriptions.md#claude) | Subscription | free–$200/mo | ❌ no | 🟠 opt-out | [link](https://claude.com/pricing) | 2026-11-20 |
 | [Cursor](subscriptions.md#cursor) | Subscription | free–$200/mo | ⚪ not stated | ⚪ unknown | [link](https://cursor.com/pricing) | 2026-11-20 |
 | [GitHub Copilot](subscriptions.md#copilot) | Subscription | free–$100/mo | ⚪ not stated | 🟠 opt-out | [link](https://docs.github.com/en/copilot/get-started/plans) | 2026-11-20 |
-| [Google AI (Plus / Pro / Ultra)](subscriptions.md#google-ai) | Subscription | $100–$200/mo | ❌ no | ⚪ unknown | [link](https://gemini.google/in/subscriptions/) | 2026-11-20 |
+| [Google AI (Plus / Pro / Ultra)](subscriptions.md#google-ai) | Subscription | $100–$200/mo | ❌ no | ⚪ unknown | [link](https://gemini.google/in/subscriptions/) | 2026-12-10 |
 | [Kimi membership](subscriptions.md#kimi-membership) | Subscription | see tiers | 🟠 own tools only | ⚪ unknown | [link](https://www.kimi.com/help/membership/membership-pricing) | 2026-11-20 |
 | [MiniMax M Plan](subscriptions.md#minimax-m-plan) | Subscription | $22–$132/mo | ✅ yes | ⚪ unknown | [link](https://platform.minimax.io/docs/m-plan/monthly-offer) | 2026-11-20 |
 | [Z.ai GLM Coding Plan](subscriptions.md#zai-coding-plan) | Subscription | $18–$160/mo | 🟠 own tools only | ⚪ unknown | [link](https://docs.z.ai/devpack/transition) | 2026-11-20 |

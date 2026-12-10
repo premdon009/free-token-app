@@ -1,0 +1,17 @@
+{
+  // GitHub Codespaces / devcontainer for the router and agents. Untested until the first
+  // Codespace run (ROADMAP P7). Docs: docs/cloud/setup.md
+  "name": "free-token-app",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    // Docker inside the container, so router/compose.yaml's host networking stays inside it
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "scripts/cloud_bootstrap.sh --freehand",
+  // Never forward the router port: it holds every provider key
+  "portsAttributes": { "4000": { "onAutoForward": "ignore" } },
+  "customizations": {
+    "codespaces": { "openFiles": ["docs/cloud/setup.md"] }
+  }
+}

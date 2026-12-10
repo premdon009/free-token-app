@@ -321,19 +321,24 @@
   kind: subscription
   status: active
   pricing_source: https://gemini.google/in/subscriptions/
-  terms_source: https://geminicli.com/docs/resources/tos-privacy/
+  terms_source: https://antigravity.google/terms
   trains_on_prompts: "unknown"
   api_access: "no"
-  last_verified: 2026-11-20
+  last_verified: 2026-12-10
   notes: >-
     India prices from the Google page above; Ultra USD prices from Google's announcement
-    (blog.google, Google AI subscriptions). Antigravity quotas refresh every 5 hours, with weekly caps.
-    Gemini CLI terms forbid using its OAuth login from third-party tools.
+    (blog.google, Google AI subscriptions). Antigravity quotas refresh every 5 hours until a weekly
+    limit that Google doesn't publish. Antigravity CLI replaced Gemini CLI on 2026-06-18; its
+    subscription login can't be used from third-party tools. Antigravity's terms let Google use
+    interactions to improve its products, with a setting to change that. Pro also includes $10 a month
+    in Google Cloud and GenAI developer credits (claimed through the Google Developer Program) and
+    200 Colab compute units. Jio Unlimited 5G users got 18 months of Pro through a 2025 offer.
+    Jules shuts down 2026-12-31 and Firebase Studio on 2027-03-22.
   tiers:
     - {name: Plus, inr_month: 399, limits: "Higher Gemini app limits", tools: [Gemini app]}
-    - {name: Pro, inr_month: 1950, limits: "Higher Antigravity and Gemini CLI quotas", tools: [Gemini app, Antigravity, Gemini CLI]}
-    - {name: Ultra 5x, usd_month: 100, inr_month: 6500, limits: "5x Pro", tools: [Gemini app, Antigravity, Gemini CLI]}
-    - {name: Ultra 20x, usd_month: 200, inr_month: 19500, limits: "20x Pro", tools: [Gemini app, Antigravity, Gemini CLI]}
+    - {name: Pro, inr_month: 1950, limits: "Higher Antigravity quotas, $10/month Cloud credit, 200 Colab CUs", tools: [Gemini app, Antigravity, Antigravity CLI]}
+    - {name: Ultra 5x, usd_month: 100, inr_month: 6500, limits: "5x Pro", tools: [Gemini app, Antigravity, Antigravity CLI]}
+    - {name: Ultra 20x, usd_month: 200, inr_month: 19500, limits: "20x Pro", tools: [Gemini app, Antigravity, Antigravity CLI]}
 
 - id: copilot
   name: GitHub Copilot

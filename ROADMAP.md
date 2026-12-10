@@ -23,7 +23,8 @@ lanes, cooldowns and `probe_keys.py`. **Pending:** a live run with real keys (P7
 
 ## P3 Coding agents 🟡
 
-Generated configs for Claude Code, Cline, aider, opencode and Codex, plus pages for Goose and Pi.
+Generated configs for Claude Code, Cline, aider, opencode, Codex and Freehand, plus pages for Goose
+and Pi.
 **Pending:** each agent run once against the live router (P7 live test).
 
 ## P4 App examples 🟡
@@ -44,11 +45,13 @@ the live router.
 
 ## P7 Cloud and multi-agent 🔄
 
-Development moves to a cloud VM because the home PC is too old ([ADR 0007](docs/adr/0007-cloud-host-and-ssh-tunnel.md)).
-Docs consolidated to one canonical `AGENTS.md` ([AI workflow](docs/AI_WORKFLOW.md)). Next: cloud
-pages, Orca and Freehand pages, Microsandbox notes, Google AI Pro page, bootstrap script,
-devcontainer, provisioning the hosts, and the live test that closes P2–P4. Subscription logins:
-[ADR 0006](docs/adr/0006-subscription-logins.md).
+Development moves to a cloud VM because the home PC is too old ([ADR 0007](docs/adr/0007-cloud-host-and-ssh-tunnel.md));
+design: [cloud multi-agent](docs/design/cloud-multi-agent-2026-12.md). Done: docs consolidated to
+one canonical `AGENTS.md` ([AI workflow](docs/AI_WORKFLOW.md)); cloud pages, sandboxing, Freehand
+and Orca pages, Google AI Pro page, `cloud_bootstrap.sh`, devcontainer, `configs/freehand.sh`.
+**Pending:** provisioning the hosts (needs the owner's cloud logins), the Claude subscription
+pass-through route ([ADR 0006](docs/adr/0006-subscription-logins.md)), and the live test that
+closes P2–P4.
 
 ## P8 Benchmarks ⬜
 

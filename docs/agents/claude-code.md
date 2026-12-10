@@ -32,13 +32,46 @@ the Opus/Sonnet/Haiku slots; they all map to router lanes.
 
 To stop using the router, open a new shell (the variables only live in the one you sourced them in).
 
-## The router replaces your subscription login
+## The router token replaces your subscription login
 
-Once `ANTHROPIC_AUTH_TOKEN` (or `ANTHROPIC_API_KEY`, or an `apiKeyHelper`) is set, Claude Code
-sends that credential instead of your claude.ai login. Every request then goes to the router,
-including the Opus slot. You can't keep the subscription for the main model and send only some
-requests to the router in the same session. To keep the subscription as the orchestrator, give it
-a delegate tool instead; see [orchestration](orchestration.md).
+Once `ANTHROPIC_AUTH_TOKEN` (or `ANTHROPIC_API_KEY`, or an `apiKeyHelper`) is set, as
+`configs/claude-code.sh` does, Claude Code sends that credential instead of your claude.ai login.
+Every request then goes to the free lanes, including the Opus slot. You can't keep the
+subscription for the main model and send only some requests to the router in the same session.
+To keep the subscription as the orchestrator, give it a delegate tool instead; see
+[orchestration](orchestration.md).
+
+## Subscription pass-through (planned, not yet tested)
+
+Anthropic's [gateway docs](https://code.claude.com/docs/en/llm-gateway) say that setting **only**
+`ANTHROPIC_BASE_URL`, with no gateway credential, keeps your claude.ai login: requests go through
+the gateway, which must forward `Authorization` and the OAuth `anthropic-beta` header. LiteLLM's
+[Claude subscription tutorial](https://docs.litellm.ai/docs/tutorials/claude_code_max_subscription)
+documents this from v1.81.14 (the pinned image is newer):
+
+```yaml
+# router route (not generated yet)
+model_list:
+  - model_name: "anthropic/*"
+    litellm_params:
+      model: "anthropic/*"
+```
+
+```bash
+# client side: authenticate to LiteLLM in a separate header, keep the claude.ai login
+export ANTHROPIC_BASE_URL=http://127.0.0.1:4000
+export ANTHROPIC_CUSTOM_HEADERS="x-litellm-api-key: Bearer $LITELLM_MASTER_KEY"
+unset ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY
+```
+
+The point is one endpoint and one log for everything; usage still counts against your
+subscription, and LiteLLM reports it at API list prices. Only your own Claude Code may use this
+route. The router never stores the login or serves it to other tools
+([ADR 0006](../adr/0006-subscription-logins.md)).
+
+Not yet generated because two things need a live test (P7 on the ROADMAP): whether Claude Code's
+own model names (`claude-…`) match the `anthropic/*` route, and whether the master key works in
+place of a LiteLLM virtual key.
 
 ## Which model does what
 
