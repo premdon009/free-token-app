@@ -33,21 +33,18 @@ Then see [coding agents](https://premdon009.github.io/free-token-app/agents/) or
 
 ## Rules
 
-One account per provider, used within its terms. No key pools, no multi-account rotation, no
-resold or third-party keys. Don't send secrets or private code to providers that train on prompts;
-use `free/private` or `local` for that. Free models are much weaker than paid frontier models at
-agentic coding.
+One account per provider, within its terms; no key pools or resold keys; private code only on
+`free/private` or `local`. Details: [terms and privacy](https://premdon009.github.io/free-token-app/terms-and-privacy/).
+Free models are much weaker than paid frontier models at agentic coding.
 
-## Updating the data
+## Contributing and agents
 
-```bash
-$EDITOR providers.yml                       # check the provider's own page; set last_verified
-uv run python scripts/gen_catalog.py
-uv run python scripts/gen_router.py
-uv run python scripts/gen_plans.py          # after editing plans.yml
-uv run python scripts/check_links.py
-uv run mkdocs build --strict
-```
+- [`AGENTS.md`](AGENTS.md): the rules every agent and contributor follows (one canonical file;
+  `CLAUDE.md` and `GEMINI.md` point at it).
+- [`ROADMAP.md`](ROADMAP.md): phase status.
+- [AI workflow](docs/AI_WORKFLOW.md): sources and generators, the checks that define done,
+  running several agents at once.
+- [Decisions](docs/adr/README.md).
 
 Related lists we diff against: [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis),
 [mvalentsev/awesome-free-ai-coding](https://github.com/mvalentsev/awesome-free-ai-coding).
