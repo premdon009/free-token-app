@@ -22,7 +22,7 @@ several agents at once. The owner also wants:
 | B | `docs/cloud/`, Freehand and Orca pages, `cloud_bootstrap.sh`, devcontainer, `configs/freehand.sh`, `plans.yml` Google AI update | `feat/cloud-agents` | in progress |
 | C | Provision an Oracle Always Free ARM VM (24/7) and a GCP spot x86 VM for benchmarks; firewall port 22 only | `feat/cloud-agents` | needs the owner's cloud logins |
 | D | Live test: router, `probe_keys.py`, each agent, Orca with two worktrees, example apps, add-on measurements | — | needs keys on the VM |
-| E | Benchmarks with Harbor: own-repo tasks, a TBLite subset, `bench_run.py`, generated results page | `feat/bench` | not started |
+| E | Benchmarks with Harbor (slim): bench bridge listener, method page with Harbor commands, a fixed TBLite subset. Own-repo tasks, pacing script and results page dropped unless needed | `feat/bench` | tooling done; runs pending |
 
 ## Key decisions
 

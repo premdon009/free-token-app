@@ -53,8 +53,10 @@ and Orca pages, Google AI Pro page, `cloud_bootstrap.sh`, devcontainer, `configs
 pass-through route ([ADR 0006](docs/adr/0006-subscription-logins.md)), and the live test that
 closes P2–P4.
 
-## P8 Benchmarks ⬜
+## P8 Benchmarks 🔄
 
-Harness-vs-harness and model-vs-model runs with Harbor on own-repo tasks and a TBLite subset,
-paced across days to fit free quotas; a generated results page. Router access from containers:
-[ADR 0008](docs/adr/0008-bench-bridge-listener.md).
+Harness-vs-harness and model-vs-model runs with Harbor on a fixed 20-task TBLite subset, paced
+across days to fit free quotas ([benchmarks](docs/bench/index.md)). Done: the bench-only bridge
+listener ([ADR 0008](docs/adr/0008-bench-bridge-listener.md)) and the method page. **Pending:**
+picking the 20 tasks, the first dry run and real runs on the bench VM. A pacing script and a
+generated results page only if manual runs become tedious.

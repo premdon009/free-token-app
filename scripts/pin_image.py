@@ -1,4 +1,4 @@
-"""Pin container images in router/compose.yaml by digest (stdlib only).
+"""Pin container images in router/compose.yaml (and compose.bench.yaml) by digest (stdlib only).
 
     uv run python scripts/pin_image.py litellm               # newest LiteLLM release >= 7 days old
     uv run python scripts/pin_image.py litellm --version 1.109.0
@@ -30,6 +30,8 @@ import urllib.request
 from _providers import ROOT
 
 COMPOSE = ROOT / "router" / "compose.yaml"
+# The bench override reuses the router image; it must stay on the same pin.
+COMPOSE_FILES = [COMPOSE, ROOT / "router" / "compose.bench.yaml"]
 MIN_AGE_DAYS = 7
 # Exception: if the newest 7-day-old release has a high/critical advisory, a younger fixed release
 # may be pinned, but never one younger than this (bad releases have been caught within hours).
@@ -203,18 +205,25 @@ def pick_litellm_tag(all_tags: list[str], version: str) -> str:
 
 
 def write(name: str, ref: str) -> None:
-    text = COMPOSE.read_text(encoding="utf-8")
-    new, n = LINE_RE[name].subn(lambda m: f"{m.group(1)}{ref}", text)
-    if n != 1:
-        raise SystemExit(f"expected one {name} image line in {COMPOSE.name}, found {n}")
-    COMPOSE.write_text(new, encoding="utf-8")
-    print(f"{COMPOSE.relative_to(ROOT)}: {ref}")
+    for path in COMPOSE_FILES:
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        new, n = LINE_RE[name].subn(lambda m: f"{m.group(1)}{ref}", text)
+        if n != 1:
+            raise SystemExit(f"expected one {name} image line in {path.name}, found {n}")
+        path.write_text(new, encoding="utf-8")
+        print(f"{path.relative_to(ROOT)}: {ref}")
 
 
 def check(with_advisories: bool = False) -> int:
-    text = COMPOSE.read_text(encoding="utf-8")
+    text = "\n".join(p.read_text(encoding="utf-8") for p in COMPOSE_FILES if p.exists())
     advs = advisories() if with_advisories else []
     bad = 0
+    litellm_refs = set(re.findall(r"^\s*image:\s*(ghcr\.io/berriai/litellm:\S+)", text, re.M))
+    if len(litellm_refs) > 1:
+        print(f"router and bench compose files pin different litellm images: {sorted(litellm_refs)}")
+        bad += 1
     for line in re.findall(r"^\s*image:\s*(\S+)", text, re.M):
         tag = line.split("@")[0].rsplit(":", 1)[-1]
         if "@sha256:" not in line or tag in MOVING or "PIN_ME" in line:

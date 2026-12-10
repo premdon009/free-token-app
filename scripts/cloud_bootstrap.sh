@@ -5,7 +5,7 @@
 #   scripts/cloud_bootstrap.sh                  # git, Docker + compose, uv, uv sync, router/.env
 #   scripts/cloud_bootstrap.sh --freehand       # also Microsoft Freehand (no sandbox: VM only)
 #   scripts/cloud_bootstrap.sh --microsandbox   # also microsandbox, only if /dev/kvm exists
-#   scripts/cloud_bootstrap.sh --bench          # also Harbor, for scripts/bench_run.py
+#   scripts/cloud_bootstrap.sh --bench          # also Harbor, for benchmarks (docs/bench/index.md)
 #
 # It never prints router/.env. It fills LITELLM_MASTER_KEY with a random value if empty and
 # leaves every provider key for you to paste. Docs: docs/cloud/setup.md
