@@ -11,3 +11,7 @@ nav:
   - Local models: local
   - terms-and-privacy.md
   - related.md
+  - Maintainers:
+      - AI_WORKFLOW.md
+      - Decisions: adr
+      - Designs: design

@@ -1,4 +1,10 @@
-# Plan: `free-token-app`, a catalog of free AI APIs plus a local router
+# Original plan: a catalog of free AI APIs plus a local router
+
+!!! note "Implemented 2026-11-20"
+    This was `PLAN.md`, the plan approved on 2026-11-19 for phases P0–P6. All phases are built;
+    status now lives in `ROADMAP.md` at the repo root,
+    the rules in `AGENTS.md`, and the decisions in [ADRs](../adr/README.md). Kept for the
+    reasoning behind each phase. Sections that duplicated live pages now link to them.
 
 ## Context
 The owner wants to build AI apps and use coding agents without a paid plan, or after a paid
@@ -18,19 +24,7 @@ Decisions already made (owner, 2026-11-19):
 - Same structure as `cyber-cookbook`: one data file → generated docs → link check → Pages.
 
 ## What already exists (researched 2026-11-19)
-We don't rebuild these. We link them, learn from them, and diff against their data.
-
-| Project | What it is | Stars | Licence | Use it for |
-|---|---|---|---|---|
-| [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | Permanent free tiers only, sourced limits, `data.json` + `sources.json` | ~13.6k | CC0 | Main upstream to diff against; its data can be reused freely |
-| [cheahjs/free-llm-api-resources](https://www.star-history.com/cheahjs/free-llm-api-resources/) | The original list (free + trial credits) | ~29k | — | Returned **404 on 2026-11-19**; only forks/mirrors are reachable. Link a mirror, don't depend on it |
-| [mvalentsev/awesome-free-ai-coding](https://github.com/mvalentsev/awesome-free-ai-coding) | Probes entries twice a week from `registry.yaml`; generated configs for opencode, Codex, Claude Code, LiteLLM | ~250 | MIT | The model for our probe and config generation; second upstream to diff |
-| [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) | 74+ providers, plus "Free-LLM Router" (npm, localhost:4000, OpenAI + Anthropic, auto-fallback) | ~1.1k | MIT | Alternative ready-made router; compare against ours |
-| [open-free-llm-api/awesome-freellm-apis](https://github.com/open-free-llm-api/awesome-freellm-apis) | Large list, mirrors freellm.net | ~5.8k | MIT | Link only: inconsistent numbers, marketing funnel |
-| [ClawLabsAI/free-ai-models](https://github.com/ClawLabsAI/free-ai-models) | Daily ranking of free models (benchmarks + Arena) | ~280 | MIT | Model quality ranking; its "endpoint" is a **hosted** router run by them (not used) |
-| [musistudio/claude-code-router](https://github.com/musistudio/claude-code-router) | Local gateway for coding agents (Claude Code, Codex, OpenCode…), port 3456, web UI | ~38k | MIT | Coding-agent alternative to our router; document as option |
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | Python gateway, 140+ providers, OpenAI + Anthropic Messages API, fallbacks | very high | MIT (core) | **Our router engine**; see the security note below |
-| [maximhq/bifrost](https://github.com/maximhq/bifrost) | Go gateway, failover, virtual keys, Apache-2.0 | — | Apache-2.0 | Named fallback if LiteLLM fails our checks |
+Moved to [related projects](../related.md), which is kept current.
 
 **What this repo adds:** a smaller list we've verified ourselves (about 20–30 providers, not 100+),
 picked for the owner's actual uses (coding agents, app APIs, India-region notes). One data file
@@ -64,32 +58,8 @@ uses it in telecom-sentinel's gateway design.
   and each key goes only to its own provider.
 
 ## Repo layout
-```
-free-token-app/
-├── pyproject.toml, uv.lock      # mkdocs-material, mkdocs-awesome-nav, pyyaml, httpx (uv-managed)
-├── mkdocs.yml
-├── providers.yml                # SINGLE SOURCE OF TRUTH (schema below)
-├── scripts/
-│   ├── gen_catalog.py           # providers.yml → docs/catalog/*.md tables (--check in CI)
-│   ├── gen_router.py            # providers.yml → router/litellm.yaml (+ agent configs, --check)
-│   ├── check_links.py           # every URL in providers.yml (stdlib only)
-│   ├── probe_keys.py            # local only: hits each configured key, reports ok / 401 / 429 / limits
-│   └── diff_upstream.py         # compares our ids with mnfst data.json + mvalentsev registry
-├── router/
-│   ├── compose.yaml             # litellm (digest-pinned) + optional ollama, 127.0.0.1 only
-│   ├── litellm.yaml             # GENERATED
-│   └── .env.example             # one *_API_KEY per provider; real .env is git-ignored, mode 600
-├── configs/                     # GENERATED: claude-code.sh, cline, aider, opencode.json, codex profile
-├── docs/
-│   ├── index.md, how-to-use.md, terms-and-privacy.md
-│   ├── catalog/                 # GENERATED: by free type, by use (coding / chat / embeddings / vision)
-│   ├── router/                  # setup, lanes, troubleshooting (429s, tool-calling failures)
-│   ├── agents/                  # Claude Code, Cline, aider, opencode, Codex: config + quality caveats
-│   ├── apps/                    # Python + TypeScript SDK examples, retries, caching, budgets
-│   ├── local/                   # Ollama, llama.cpp, LM Studio: models that fit the owner's hardware
-│   └── related.md               # the "What already exists" table, kept current
-└── .github/workflows/           # pages.yml (build --strict + deploy), checks.yml (weekly links + diff)
-```
+Superseded; see [AI workflow §2](../AI_WORKFLOW.md#2-sources-and-generated-files) for what
+generates what.
 
 ## `providers.yml` schema
 ```yaml
@@ -118,18 +88,7 @@ A row isn't merged without `limits_source` and `last_verified`. A row with `last
 45 days old is flagged "stale" in the docs.
 
 ## Router lanes (model names apps and agents ask for)
-| Lane | For | Chain (filled from `providers.yml`, best first) |
-|---|---|---|
-| `free/coding` | Claude Code, Cline, aider | Models with tool calling and a ≥ 64k context → … → local Ollama coder model |
-| `free/fast` | Chat, small app calls | Low-latency hosts (Groq, Cerebras…) → … → local |
-| `free/private` | Anything sensitive | Only `trains_on_prompts: no` providers → local |
-| `free/embed` | RAG / search | Free embedding endpoints → local `nomic-embed-text` |
-| `local` | Offline / no quota left | Ollama only |
-
-Retries: on 429 or 5xx, go to the next provider in the lane, and put a provider that returned 429
-on cooldown until its window resets. Claude Code points at `http://127.0.0.1:4000` with the model
-set to `free/coding`. The docs say plainly that free models are weaker than Claude at agentic
-coding.
+See [lanes](../router/lanes.md) (generated) and [router setup](../router/index.md).
 
 ## Phases (one session each; a phase ends committed + pushed)
 - **P0 Scaffold:** `git init`, uv project, mkdocs, schema + 10 seed providers verified by hand,
@@ -154,11 +113,4 @@ coding.
   models work; design only); optional add-ons in `docs/addons/`; Pi and Goose agent pages.
 
 ## Verification ("done" for every phase)
-- `uv run mkdocs build --strict` passes
-- `uv run python scripts/gen_catalog.py --check`, `gen_router.py --check` and `gen_plans.py --check` (generated files current)
-- `uv run python scripts/check_links.py`: 0 FAIL
-- `uv lock --check`
-- From P2: `docker compose -f router/compose.yaml up -d`, then `probe_keys.py` reports each key,
-  `curl 127.0.0.1:4000/v1/chat/completions` works on every lane, and a forced 429 (a fake key at
-  the top of the chain) falls through to the next provider
-- Pages workflow green; site loads at `https://premdon009.github.io/free-token-app/`
+Now [AI workflow §3](../AI_WORKFLOW.md#3-done-means).
