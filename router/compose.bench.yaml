@@ -1,0 +1,25 @@
+# Bench-only listener on the Docker bridge (docs/adr/0008-bench-bridge-listener.md).
+# Benchmark containers can't reach the router on the host's 127.0.0.1, so for a bench run only:
+#
+#   docker compose -f router/compose.yaml -f router/compose.bench.yaml up -d      # start
+#   docker compose -f router/compose.yaml -f router/compose.bench.yaml rm -sf bench-bridge   # stop
+#
+# Containers then use http://172.17.0.1:4000 (check: ip -4 addr show docker0; set BENCH_BIND if
+# it differs). The forwarder refuses anything but a 172.16.0.0/12 address on this host, and it
+# gets no keys: callers still need LITELLM_MASTER_KEY. The VM firewall keeps 4000 closed outside.
+# Same pinned image as the router, so no new image to trust; pin_image.py keeps the two in step.
+services:
+  bench-bridge:
+    image: ghcr.io/berriai/litellm:v1.109.1@sha256:11175975a3093e05e92faee2fe2fe3412a3ae2fcaa849eb0fe25d5f0d8bcb2e9
+    entrypoint: ["python3", "/app/bench_bridge.py"]
+    network_mode: host
+    environment:
+      BENCH_BIND: "${BENCH_BIND:-172.17.0.1}"
+    volumes:
+      - ./bench_bridge.py:/app/bench_bridge.py:ro
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    restart: "no"
+    depends_on:
+      - litellm

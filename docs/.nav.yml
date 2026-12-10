@@ -7,6 +7,7 @@ nav:
   - Router: router
   - Coding agents: agents
   - Cloud dev: cloud
+  - Benchmarks: bench
   - Add-ons: addons
   - Apps: apps
   - Local models: local
