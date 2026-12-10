@@ -133,18 +133,18 @@ Usage is token-metered in AI credits since 2026-06-01 (1 credit = $0.01). Free, 
 | Vendor | Google |
 | Type | Subscription |
 | Use through a router / as an API key | ❌ no |
-| Trains on prompts | ⚪ unknown ([terms](https://geminicli.com/docs/resources/tos-privacy/)) |
+| Trains on prompts | ⚪ unknown ([terms](https://antigravity.google/terms)) |
 | Pricing source | [https://gemini.google/in/subscriptions/](https://gemini.google/in/subscriptions/) |
-| Verified | 2026-11-20 |
+| Verified | 2026-12-10 |
 
 | Tier | USD / month | INR / month | Models | Limits | Works in |
 |---|---|---|---|---|---|
 | Plus | — | ₹399 |  | Higher Gemini app limits | Gemini app |
-| Pro | — | ₹1,950 |  | Higher Antigravity and Gemini CLI quotas | Gemini app, Antigravity, Gemini CLI |
-| Ultra 5x | $100 | ₹6,500 |  | 5x Pro | Gemini app, Antigravity, Gemini CLI |
-| Ultra 20x | $200 | ₹19,500 |  | 20x Pro | Gemini app, Antigravity, Gemini CLI |
+| Pro | — | ₹1,950 |  | Higher Antigravity quotas, $10/month Cloud credit, 200 Colab CUs | Gemini app, Antigravity, Antigravity CLI |
+| Ultra 5x | $100 | ₹6,500 |  | 5x Pro | Gemini app, Antigravity, Antigravity CLI |
+| Ultra 20x | $200 | ₹19,500 |  | 20x Pro | Gemini app, Antigravity, Antigravity CLI |
 
-India prices from the Google page above; Ultra USD prices from Google's announcement (blog.google, Google AI subscriptions). Antigravity quotas refresh every 5 hours, with weekly caps. Gemini CLI terms forbid using its OAuth login from third-party tools.
+India prices from the Google page above; Ultra USD prices from Google's announcement (blog.google, Google AI subscriptions). Antigravity quotas refresh every 5 hours until a weekly limit that Google doesn't publish. Antigravity CLI replaced Gemini CLI on 2026-06-18; its subscription login can't be used from third-party tools. Antigravity's terms let Google use interactions to improve its products, with a setting to change that. Pro also includes $10 a month in Google Cloud and GenAI developer credits (claimed through the Google Developer Program) and 200 Colab compute units. Jio Unlimited 5G users got 18 months of Pro through a 2025 offer. Jules shuts down 2026-12-31 and Firebase Studio on 2027-03-22.
 
 ## Kimi membership {#kimi-membership}
 

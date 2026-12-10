@@ -6,7 +6,7 @@ Date: 2026-12-10. Status: accepted.
 
 The owner's home PC is too old to run agents, Docker and the router. Development has to happen
 on a cloud machine, with the PC or a phone only connecting to it. Several free or credit-funded
-hosts exist (compared in the cloud dev pages, P7).
+hosts exist (compared in [cloud development](../cloud/index.md)).
 
 ## Decision
 

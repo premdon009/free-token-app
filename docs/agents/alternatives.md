@@ -26,13 +26,13 @@ can check against each provider's own page.
 
 Either way, keep the same rules: one account per provider, no shared or resold keys.
 
-## Other agents we checked (2026-11-20)
+## Other agents we checked (2026-11-20, Antigravity 2026-12-10)
 
 | Agent | Verdict | Why |
 |---|---|---|
 | [Kilo CLI](https://github.com/Kilo-Org/kilocode) | Works, no page | An MIT fork of opencode (v7.8.31). Point `provider.<id>.options.baseURL` in `kilo.json` at the router, as on the [opencode](opencode.md) page. Telemetry is on by default: set `KILO_TELEMETRY_LEVEL=off`. Its own login and gateway may be the default path, so check which endpoint it's using |
 | DeepSeek Harness (`dsh`) | **No, for now** | MIT, but only pre-releases exist (latest `dsh-v0.2.2-rc.5`, 2026-11-18). The README calls it a developer preview with "COMPATIBILITY-BREAKING CHANGES", and SAFETY.md says it hasn't had a security audit. It runs model-written code and loads third-party plugins, and one plugin (`dsh-plugin-blender-3d@0.2.1`, OSV `MAL-2026-18321`) installed a crypto-miner. Look again after a stable release |
-| Antigravity CLI | Skip | Its docs don't describe a custom endpoint, so it can't use the router. Its free quota is listed under [coding tools](../paid/harnesses.md) |
+| Antigravity CLI | Use on its own | It can't use the router: it speaks only the Gemini API, and its subscription login can't be used from other tools. With Google AI Pro it's a useful second agent on its own quota; see [Google AI Pro](../cloud/google-ai-pro.md). Free quota under [coding tools](../paid/harnesses.md) |
 | Cursor | Skip | Requests go through Cursor's servers even with your own key, so the router and the privacy lane don't apply |
 | Replicas | Skip | A cloud platform; we found no documented custom endpoint, licence or privacy terms |
 

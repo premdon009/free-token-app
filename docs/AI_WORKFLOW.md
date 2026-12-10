@@ -74,7 +74,7 @@ yet run live says **untested** plainly.
 
 ## 6. Several agents at once
 
-Running several agents in parallel (for example from Orca) needs a few rules,
+Running several agents in parallel (for example from [Orca](agents/orca.md)) needs a few rules,
 because they share the same source files:
 
 1. **One agent per git worktree and branch.** Never two agents in one checkout.
@@ -85,7 +85,7 @@ because they share the same source files:
 4. **Choose the lane by the data**, not the price ([terms and privacy](terms-and-privacy.md#which-work-goes-where)).
    This repo is public, so any lane is fine for work on it.
 5. **Agents with no sandbox** (Freehand, any "yolo" or auto-approve mode) run only inside a VM,
-   devcontainer or sandbox.
+   devcontainer or sandbox ([sandboxing](cloud/sandboxing.md)).
 6. **Pace in batches.** Plan a batch, run it, review it, stop. Long unattended loops burn free
    quotas and pile up errors ([orchestration](agents/orchestration.md#pacing)).
 

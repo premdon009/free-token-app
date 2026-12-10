@@ -6,7 +6,7 @@ Ask the router for a **lane name** instead of a model. It tries the first entry,
 
 ## `free/coding`
 
-Claude Code, Cline, aider, opencode, Codex.
+Claude Code, Cline, aider, opencode, Codex, Freehand.
 
 | # | Service | Model | Key in `router/.env` |
 |---|---|---|---|
